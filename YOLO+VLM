@@ -3,6 +3,7 @@
 
 
 #==== 셀 2: 설정 + 함수 정의
+import os
 import json, base64
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -12,7 +13,7 @@ from IPython.display import display, Javascript
 from google.colab.output import eval_js
 from openai import OpenAI
 
-OPENAI_API_KEY = 'api-key'   # 다른 곳에 공유하시면 안되요.!
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")  # 키는 환경 변수나 Colab Secret으로 설정
 VLM_MODEL = 'gpt-4o-mini'              # 비전 지원 모델. 계정에서 쓸 수 있는 최신 모델로 바꿔도 됨
 DETAIL = 'auto'                        # 'low'는 싸고 빠름, 'high'는 작은 과일까지 자세히 봄
 

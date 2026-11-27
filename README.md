@@ -127,16 +127,29 @@ YOLO-example/
 ├── README.md                          # 이 파일
 ├── .gitignore                         # Git 무시 목록
 ├── LICENSE                            # MIT 라이센스
-├── YOLO.pdf                           # YOLO 논문
-├── YOLO12_example.ipynb - Colab.pdf  # Colab 예제 스크린샷
-├── key.pdf                            # 참고 자료
-├── KITTI_data_YOLO                    # 셀별 학습 스크립트
-├── KITTI_YOLO_seg                     # 세그멘테이션 예제
+├── YOLO강의자료.pdf                    # YOLO 강의 자료
+├── api.pdf                            # OpenAI API 사용 참고 자료
+├── YOLO_apple_0928.ipynb              # 사과 숙도 탐지 학습 노트북 (Roboflow)
+├── YOLO_fruit_video_detection_code    # 과일 영상 탐지
 ├── YOLO_real_time_detection           # 웹캠 실시간 탐지
 ├── VLM                                # GPT-4 통합 분석
-├── youtube_car_detection              # YouTube 영상 분석
+├── YOLO+VLM                           # YOLO + VLM 결합 예제
+├── old/                               # KITTI 학습·세그멘테이션, YouTube 분석 스크립트
 └── car_Test/                          # 테스트용 자동차 이미지 디렉토리
 ```
+
+### 데모 영상 · 학습 가중치
+
+용량이 큰 파일은 저장소 대신 [Release `media-v1`](https://github.com/Geppetto0608/YOLO-example/releases/tag/media-v1)에 올려 두었습니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `fruits.mp4` | 과일 탐지 데모 영상 |
+| `apple_test.mp4` | 사과 숙도 탐지 테스트 영상 |
+| `best_fruits.pt` | 과일 탐지 YOLO 학습 가중치 |
+| `YOLO12_example_Colab.pdf` | Colab 예제 스크린샷 |
+
+YOLO 원 논문은 [arXiv](https://arxiv.org/abs/1506.02640)에서 볼 수 있습니다.
 
 ## 필수 라이브러리
 
@@ -146,7 +159,7 @@ pip install ultralytics opencv-python pillow yt-dlp openai scikit-learn
 
 ## Secret Handling
 
-Do not hard-code API keys in this repository.
+Do not hard-code API keys in this repository. This applies to the OpenAI key and the Roboflow key (`ROBOFLOW_API_KEY`).
 
 For Colab VLM examples, store the key as a Colab Secret named `OPENAI_API_KEY`, or set an environment variable before running the script.
 
@@ -175,7 +188,7 @@ OPENAI_API_KEY = userdata.get("OPENAI_API_KEY") or os.environ.get("OPENAI_API_KE
 
 ### 3. VLM 분석
 ```
-1. OpenAI API 키를 VLM 파일에 입력
+1. OpenAI API 키를 Colab Secret 또는 환경 변수 `OPENAI_API_KEY`로 설정 (코드에 직접 입력하지 않기)
 2. 분석 모드 선택 (caption, objects, action, ocr 등)
 3. Colab에서 실행 후 자연어 분석 결과 확인
 ```
